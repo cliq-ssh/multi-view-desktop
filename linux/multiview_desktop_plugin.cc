@@ -21,7 +21,6 @@ namespace {
 FlMethodChannel* g_channel = nullptr;
 
 MvdWindowCreatedCallback g_create_cb = nullptr;
-gboolean g_terminate_after_last_window_closed = TRUE;
 int64_t g_anchor_view_id = -1;
 
 struct PendingCreate {
@@ -853,8 +852,7 @@ static void method_cb(FlMethodChannel*, FlMethodCall* method_call, gpointer) {
       response = ok_int(view_id);
     }
   } else if (g_strcmp0(method, "setTerminateAfterLastWindowClosed") == 0) {
-    g_terminate_after_last_window_closed =
-        bool_from_map(args, "terminateAfterLastWindowClosed", true);
+    // Kept for compatibility; the host owns Linux application shutdown.
     response = ok_null();
   } else if (g_strcmp0(method, "setAnchorViewId") == 0) {
     g_anchor_view_id = int64_from_map(args, "viewId");
@@ -987,8 +985,9 @@ int64_t mvd_linux_queue_create_popup(int64_t token,
 
 void mvd_linux_set_anchor_view_id(int64_t view_id) { g_anchor_view_id = view_id; }
 
-void mvd_linux_set_terminate_after_last(int terminate) {
-  g_terminate_after_last_window_closed = terminate != 0;
+void mvd_linux_set_terminate_after_last(int /*terminate*/) {
+  // Kept for FFI compatibility. The host keeps GApplication alive until the
+  // shared engine has stopped, so window close paths must never quit it.
 }
 
 void mvd_linux_complete_modal_dialog(int64_t view_id) {

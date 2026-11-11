@@ -1,3 +1,8 @@
+## 2.0.2+focale.3
+
+- Use the standalone `material_ui` and `cupertino_ui` libraries for entry detection, secondary-window shells and themes. Applications must use those same libraries for their root `MaterialApp` or `CupertinoApp` and shell options.
+- Require Flutter 3.47 and Dart 3.13 or newer. Existing native window lifecycle and modality behavior is unchanged.
+
 ## 2.0.2+focale.2
 
 - Linux. Let `FlView` own engine-view removal during deferred GTK teardown. This removes duplicate `View #… doesn't exist` errors and unregisters the renderable before disposal, while preserving render-child retention and serialized native-window destruction.

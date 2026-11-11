@@ -4,7 +4,7 @@ description: >-
   Flutter engine and a single Dart isolate. Supports macOS, Windows, and
   Linux (X11 and Wayland).
 
-version: 2.0.2+focale.2
+version: 2.0.2+focale.3
 publish_to: none
 
 repository: https://github.com/vvlad-islavs/multi-view-desktop
@@ -24,14 +24,16 @@ topics:
   - desktop
 
 environment:
-  sdk: ">=3.10.0 <4.0.0"
-  flutter: ">=3.38.2"
+  sdk: ">=3.13.0 <4.0.0"
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
   meta: ^1.19.0
   collection: ^1.19.1
+  material_ui: ^1.11.0
+  cupertino_ui: ^1.0.0
 
 dev_dependencies:
   flutter_test:

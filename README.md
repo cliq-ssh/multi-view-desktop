@@ -7,6 +7,12 @@
 
 Flutter desktop library for managing multiple OS windows from a single Flutter engine and a single Dart isolate.
 
+The Focale fork requires Flutter 3.47 / Dart 3.13 or newer. Import `MaterialApp`,
+Material themes and localization delegates from `package:material_ui/material_ui.dart`,
+and Cupertino equivalents from `package:cupertino_ui/cupertino_ui.dart`.
+The deprecated Flutter SDK design classes have different identities and are no
+longer used for entry detection or secondary-window shells.
+
 Unlike libraries that spawn a new Flutter engine per window, multiview_desktop uses Flutter's multi-view API: all windows share one engine, one isolate, and one memory space. Opening a second window is as cheap as adding a new widget to the tree, and communication between windows is plain Dart with no isolate ports, no serialization, and no native bridge for passing data.
 
 ---

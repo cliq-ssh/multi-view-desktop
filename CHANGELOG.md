@@ -1,3 +1,12 @@
+## 2.1.0+focale.1
+
+- Merge upstream 2.1.0 through `0ecc969`, including the default `WidgetsApp` route builder and standalone UI package updates.
+- Preserve Focale's app-shell capture optimization, Linux teardown and modal focus fixes, dialog close protection, and Windows view creation accessibility guard.
+
+## 2.1.0
+
+- Breaking. Material and Cupertino moved to `material_ui` and `cupertino_ui`. Flutter >=3.47.
+
 ## 2.0.2+focale.3
 
 - Use the standalone `material_ui` and `cupertino_ui` libraries for entry detection, secondary-window shells and themes. Applications must use those same libraries for their root `MaterialApp` or `CupertinoApp` and shell options.

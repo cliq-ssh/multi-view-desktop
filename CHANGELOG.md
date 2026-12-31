@@ -1,3 +1,7 @@
+## 2.1.0+focale.2
+
+- macOS. `prepareEngine` accepts `concealed: true`. The main window then stays invisible but keeps rendering until `completeShow`, for applications that start in the background with `showOnInit: false`. The default is unchanged.
+
 ## 2.1.0+focale.1
 
 - Merge upstream 2.1.0 through `0ecc969`, including the default `WidgetsApp` route builder and standalone UI package updates.

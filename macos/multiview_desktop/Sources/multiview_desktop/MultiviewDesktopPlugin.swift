@@ -7,13 +7,24 @@ public class MultiviewDesktopPlugin: NSObject, FlutterPlugin {
 
     /// Call this in `MainFlutterWindow.awakeFromNib` before creating any
     /// `FlutterViewController(engine:nibName:bundle:)`.
-    public static func prepareEngine(_ engine: FlutterEngine, window: NSWindow) {
+    ///
+    /// Pass [concealed] when Dart sets `showOnInit` to `false` and the view must
+    /// keep working before `completeShow`. An ordered-out window belongs to no
+    /// screen, so its view receives no frame. A concealed window is ordered in
+    /// behind the others instead, fully transparent and deaf to the mouse.
+    public static func prepareEngine(
+        _ engine: FlutterEngine, window: NSWindow, concealed: Bool = false
+    ) {
         let impl = MultiviewDesktopImpl.shared
         impl.engine = engine
         impl.mainWindowRef = window
 
         // force hide the window until Dart show.
-        impl.armStartupHide(window)
+        if concealed {
+            impl.concealUntilShown(window)
+        } else {
+            impl.armStartupHide(window)
+        }
         window.backgroundColor = .clear
         window.titleVisibility = .hidden
         window.standardWindowButton(.closeButton)?.isHidden = true

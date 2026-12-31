@@ -98,6 +98,9 @@ class MultiviewDesktopImpl: NSObject, NSWindowDelegate {
     private var startupHideObserver: NSObjectProtocol?
     private var startupHideOrderingOut = false
 
+    // Transparent window that renders until the first Dart show.
+    private weak var concealedWindow: NSWindow?
+
     private var hasTaskbarCallback = false
 
     /// Second pass of `applicationShouldTerminate` after Dart approved quit.
@@ -1437,6 +1440,23 @@ class MultiviewDesktopImpl: NSObject, NSWindowDelegate {
         }
     }
 
+    /// Keeps [window] invisible but on screen until [focusWindow], so that its
+    /// view still receives frames.
+    func concealUntilShown(_ window: NSWindow) {
+        startupHidePending = false
+        concealedWindow = window
+        window.alphaValue = 0
+        window.ignoresMouseEvents = true
+        window.orderBack(nil)
+    }
+
+    /// Gives a concealed window its ordinary behavior back.
+    private func revealConcealedWindow(_ window: NSWindow) {
+        guard concealedWindow === window else { return }
+        concealedWindow = nil
+        window.ignoresMouseEvents = false
+    }
+
     func noteStartupShown() {
         startupHidePending = false
         if let startupHideObserver {
@@ -1463,6 +1483,7 @@ class MultiviewDesktopImpl: NSObject, NSWindowDelegate {
     /// Bring window to front. Deferred retries help when Spaces switch is async.
     func focusWindow(_ window: NSWindow) {
         noteStartupShown()
+        revealConcealedWindow(window)
         if window.isMiniaturized {
             window.deminiaturize(nil)
         }

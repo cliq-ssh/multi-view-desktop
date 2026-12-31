@@ -473,6 +473,8 @@ void Win32Window::CenterOnScreen() {
 
 `MultiviewDesktopPlugin.prepareEngine` enables multi-view mode on the engine, hides the window before the first frame, and stores a reference to the main `NSWindow`. This must be called before `FlutterViewController` is created.
 
+An application that starts in the background sets `showOnInit: false` in `mainWindowOptions` and calls `MultiViewDesktop.main.completeShow()` later. On macOS, a hidden window receives no frames. Pass `concealed: true` to `prepareEngine` to keep the main window transparent and rendering until then.
+
 **`macos/Runner/AppDelegate.swift`**: forward lifecycle and dock-menu callbacks to the plugin:
 
 ```diff

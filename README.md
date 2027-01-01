@@ -210,6 +210,14 @@ Requirements:
 
 The plugin registers `GApplication` actions and writes `~/.local/share/applications/<application-id>.desktop` with `DBusActivatable=true`. GNOME and other freedesktop shells that expose `.desktop` Actions in the dock context menu pick up the items after the app starts (restart the app once if the menu does not appear immediately).
 
+To opt out at build time, set `MVD_DISABLE_DESKTOP_FILE` to `ON` in the application's Linux `CMakeLists.txt` before `add_subdirectory(${FLUTTER_MANAGED_DIR})`:
+
+```cmake
+set(MVD_DISABLE_DESKTOP_FILE ON CACHE BOOL "Disable generated taskbar desktop file")
+```
+
+The option defaults to `OFF`. When enabled, the plugin does not create or update the file; any existing file is left untouched. In-process taskbar actions are still registered, but shells that rely on the generated `.desktop` Actions will not show the menu.
+
 #### Linux platform limitations
 
 - **X11 and Wayland.** Multi-view works on both session types. Under X11 the runner installs error handling for Flutter's multi-threaded GL rendering and defers window destruction to avoid raster-thread races.

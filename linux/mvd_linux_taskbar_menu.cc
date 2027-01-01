@@ -67,6 +67,11 @@ void remove_desktop_action_groups(GKeyFile* key_file) {
 
 void sync_taskbar_desktop_file(
     const std::vector<std::pair<int, std::string>>& entries) {
+#ifdef MVD_DISABLE_DESKTOP_FILE
+  MVD_LOG("sync_taskbar_desktop_file  SKIP: disabled at build time");
+  return;
+#endif
+
   GApplication* application = g_application_get_default();
   if (!application) {
     return;
